@@ -34,6 +34,6 @@ Reboot the pi.  By default, the streaming video server will run on port 8080.  Y
 
 # Streaming Over the Network
 Now, to test the pi running over the network:
-1. Connect it to our network `Linksys00926`.
+1. Connect the pi to our network `Linksys00926`.
 2. Check the IP address of the pi using `$ ifconfig`.
 3. Connect your computer to the same network, and access at the browser through: `[piIpAddress]:8080`, i.e. `192.168.1.104:8080`.  You should now have the same stuff available as if you were accessing it through the localhost.
