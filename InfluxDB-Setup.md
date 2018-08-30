@@ -35,3 +35,20 @@ Create a database for our project:
 Use the database at the CLI. Allows for direct querying / insertion of data.  More helpful when you actually begin to query the database / check that data is being written correctly:
 
 `>USE hpd_mobile`
+
+# Backups
+After data collection has completed, we need to take a backup of the InfluxDB, move it off the Antsle, make sure we can recover it.
+
+This information can also be found [here](https://docs.influxdata.com/influxdb/v1.6/administration/backup_and_restore/)
+
+Create a backup of the `hpd_mobile` database, get to the docker CLI.  Create a new directory to store all of the data:
+
+`>mkdir hpd_mobile_backup`
+
+The syntax for the backup command is: `influxd backup -database [database name] [backup directory]`.  So, for our above scenario:
+
+`>influxd backup -database  hpd_mobile /hpd_mobile_backup`
+
+We can now copy this out of the docker container.  Exit out of the docker CLI and just use a terminal on your host.  Assuming the path where we want to move the backup files to on our local host is `~/my_backups`, and the database was backed up to , run the following:
+
+`docker container cp influxdb:hpd_mobile_backup/ ~/my_backups/`
