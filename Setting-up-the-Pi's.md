@@ -32,6 +32,24 @@ Install the front-end server:
 
 Reboot the pi.  By default, the streaming video server will run on port 8080.  You should now be able to access the video server from a web-browser by typing in `localhost:8080`.  Clicking on the MJPEG/Stills stream will show you the stream.  The `Control Panel` tab will allow you to adjust settings.  I found that reducing the resolution to 3x our target (112x112 is target of WISPCam), so 336x336, gives us minimal lag time.
 
+# Raspicam Options
+Edit the raspicam default options to use a lower resolution and framerate.  Set the resolution to 336x336 and the framerate to 2fps.  This is done via:
+`$ sudo nano /etc/uv4l/uv4l-raspicam.conf`
+
+Find the following section:
+
+##################################
+# raspicam driver options
+##################################
+encoding = h264
+width = 533
+height = 300
+framerate = 30
+
+
+If the UV4L server is not running, run the following to try to restart:
+`$ sudo service uv4l_raspicam restart`
+
 # Streaming Over the Network
 Now, to test the pi running over the network:
 1. Connect the pi to our network `Linksys00926`.
