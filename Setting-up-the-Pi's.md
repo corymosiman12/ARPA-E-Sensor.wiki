@@ -38,9 +38,9 @@ Edit the raspicam default options to use a lower resolution and framerate.  Set 
 
 Find the following section:
 
-##################################
-# raspicam driver options
-##################################
+~##################################
+~# raspicam driver options
+~##################################
 encoding = h264
 width = 533
 height = 300
